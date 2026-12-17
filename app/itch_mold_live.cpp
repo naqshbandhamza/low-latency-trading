@@ -472,7 +472,7 @@ int main(
         source,
         moldDatagramQueue};
 
-    udpReceiver.setThreadConfig({.coreId = 1, .fifoPriority = 80});
+    udpReceiver.setThreadConfig({.coreId = 1, .fifoPriority = 90});
     feedHandler.setThreadConfig({.coreId = 2, .fifoPriority = 85});
 
     std::cerr
