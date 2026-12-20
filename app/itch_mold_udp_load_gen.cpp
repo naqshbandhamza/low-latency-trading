@@ -239,6 +239,10 @@ int main(
     // Reserve a conservative amount only to reduce vector
     // reallocations.
     //
+
+    std::cout << "sizeof(PrebuiltMoldDatagram): " << sizeof(PrebuiltMoldDatagram) << "\n";
+    std::cout << "Bytes requested: " << (requestedMessages / 10 + 1) * sizeof(PrebuiltMoldDatagram) << "\n";
+
     datagrams.reserve(
         static_cast<std::size_t>(
             requestedMessages / 10 + 1));
