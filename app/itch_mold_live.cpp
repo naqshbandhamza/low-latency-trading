@@ -537,7 +537,7 @@ int main(
 
                 if (!event.has_value())
                 {
-                    std::this_thread::yield();
+                    //std::this_thread::yield();
 
                     continue;
                 }
