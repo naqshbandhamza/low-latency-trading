@@ -1,7 +1,6 @@
 add_library(common STATIC
     logging/ConsoleLogger.cpp
     market_data/UdpMarketDataSource.cpp
-    market_data/SequenceRecovery.cpp
     market_data/UdpMarketDataCodec.cpp
     market_data/itch/ItchDecoder.cpp
     market_data/itch/ItchDispatcher.cpp

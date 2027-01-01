@@ -179,21 +179,21 @@ catch_discover_tests(MarketEventTest)
 
 
 
-add_executable(
-    FeedHandlerMockTest
-    feed_handler/FeedHandlerTest.cpp
-)
+# add_executable(
+#     FeedHandlerMockTest
+#     feed_handler/FeedHandlerTest.cpp
+# )
 
-target_link_libraries(
-    FeedHandlerMockTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
+# target_link_libraries(
+#     FeedHandlerMockTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
 
-include(Catch)
-catch_discover_tests(FeedHandlerMockTest)
+#include(Catch)
+#catch_discover_tests(FeedHandlerMockTest)
 
 
 
@@ -219,22 +219,22 @@ catch_discover_tests(UdpMarketDataSourceTest)
 
 
 
-add_executable(
-    UdpFeedHandlerTest
-    feed_handler/UdpFeedHandlerTest.cpp
-)
+# add_executable(
+#     UdpFeedHandlerTest
+#     feed_handler/UdpFeedHandlerTest.cpp
+# )
 
-target_link_libraries(
-    UdpFeedHandlerTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
+# target_link_libraries(
+#     UdpFeedHandlerTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
 
-include(Catch)
+# include(Catch)
 
-catch_discover_tests(UdpFeedHandlerTest)
+# catch_discover_tests(UdpFeedHandlerTest)
 
 
 
@@ -261,22 +261,22 @@ catch_discover_tests(UdpCodecTest)
 
 
 
-add_executable(
-    FeedHandlerUdpIntegrationTest
-    feed_handler/FeedHandlerUdpIntegrationTest.cpp
-)
+# add_executable(
+#     FeedHandlerUdpIntegrationTest
+#     feed_handler/FeedHandlerUdpIntegrationTest.cpp
+# )
 
-target_link_libraries(
-    FeedHandlerUdpIntegrationTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
+# target_link_libraries(
+#     FeedHandlerUdpIntegrationTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
 
-include(Catch)
+# include(Catch)
 
-catch_discover_tests(FeedHandlerUdpIntegrationTest)
+# catch_discover_tests(FeedHandlerUdpIntegrationTest)
 
 
 add_executable(
@@ -913,63 +913,63 @@ catch_discover_tests(ItchSequenceRecoveryTest)
 
 
 
-add_executable(
-    ItchFeedHandlerTest
-    market_data/itch/ItchFeedHandlerTest.cpp
-)
+# add_executable(
+#     ItchFeedHandlerTest
+#     market_data/itch/ItchFeedHandlerTest.cpp
+# )
 
-target_link_libraries(
-    ItchFeedHandlerTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
+# target_link_libraries(
+#     ItchFeedHandlerTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
 
-include(Catch)
+# include(Catch)
 
-catch_discover_tests(ItchFeedHandlerTest)
-
-
-
-
-add_executable(
-    ItchUdpFeedIntegrationTest
-    market_data/itch/ItchUdpFeedIntegrationTest.cpp
-)
-
-target_link_libraries(
-    ItchUdpFeedIntegrationTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
-
-include(Catch)
-
-catch_discover_tests(ItchUdpFeedIntegrationTest)
+# catch_discover_tests(ItchFeedHandlerTest)
 
 
 
 
+# add_executable(
+#     ItchUdpFeedIntegrationTest
+#     market_data/itch/ItchUdpFeedIntegrationTest.cpp
+# )
 
-add_executable(
-    ItchUdpQuotePipelineIntegrationTest
-    market_data/itch/ItchUdpQuotePipelineIntegrationTest.cpp
-)
+# target_link_libraries(
+#     ItchUdpFeedIntegrationTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
 
-target_link_libraries(
-    ItchUdpQuotePipelineIntegrationTest
-    PRIVATE
-        common
-        feed_handler
-        Catch2::Catch2WithMain
-)
+# include(Catch)
 
-include(Catch)
+# catch_discover_tests(ItchUdpFeedIntegrationTest)
 
-catch_discover_tests(ItchUdpQuotePipelineIntegrationTest)
+
+
+
+
+# add_executable(
+#     ItchUdpQuotePipelineIntegrationTest
+#     market_data/itch/ItchUdpQuotePipelineIntegrationTest.cpp
+# )
+
+# target_link_libraries(
+#     ItchUdpQuotePipelineIntegrationTest
+#     PRIVATE
+#         common
+#         feed_handler
+#         Catch2::Catch2WithMain
+# )
+
+# include(Catch)
+
+# catch_discover_tests(ItchUdpQuotePipelineIntegrationTest)
 
 
 

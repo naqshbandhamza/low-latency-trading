@@ -18,6 +18,8 @@ ctest --test-dir build
   3000000
 
 
+---------------------- Below Starts VM cmds ----------------------
+
 
 rm -rf ~/llt-build
 
@@ -30,7 +32,7 @@ cmake -S /mnt/mac-share -B ~/llt-build \
     
 cmake --build ~/llt-build -j2
 
-ctest --test-dir ~/llt-build --output-on-failure
+ulimit -s unlimited && ctest --test-dir ~/llt-build --output-on-failure
 
 ulimit -s unlimited && ~/llt-build/app/itch_mold_live 19000 \
     /mnt/mac-share/data/itch/01302019.NASDAQ_ITCH50

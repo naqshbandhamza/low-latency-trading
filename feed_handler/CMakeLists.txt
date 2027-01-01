@@ -1,15 +1,11 @@
-add_library(feed_handler STATIC
-    FeedHandler.cpp
-)
-
+add_library(feed_handler INTERFACE)
 
 target_link_libraries(feed_handler
-    PRIVATE
+    INTERFACE
         common
 )
 
-
 target_include_directories(feed_handler
-    PUBLIC
+    INTERFACE
         ${CMAKE_CURRENT_SOURCE_DIR}
 )

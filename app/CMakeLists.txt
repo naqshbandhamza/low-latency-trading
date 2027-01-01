@@ -20,15 +20,15 @@
 # )
 
 
-add_executable(itch_replay
-    itch_replay.cpp
-)
+# add_executable(itch_replay
+#     itch_replay.cpp
+# )
 
-target_link_libraries(itch_replay
-    PRIVATE
-        common
-        feed_handler
-)
+# target_link_libraries(itch_replay
+#     PRIVATE
+#         common
+#         feed_handler
+# )
 
 
 
@@ -46,15 +46,15 @@ target_link_libraries(itch_replay
 # )
 
 
-add_executable(itch_live
-    itch_live.cpp
-)
+# add_executable(itch_live
+#     itch_live.cpp
+# )
 
-target_link_libraries(itch_live
-    PRIVATE
-        common
-        feed_handler
-)
+# target_link_libraries(itch_live
+#     PRIVATE
+#         common
+#         feed_handler
+# )
 
 
 
@@ -73,34 +73,17 @@ target_link_libraries(itch_live
 
 
 
-add_executable(
-    itch_udp_replay_gap
-    itch_udp_replay_gap.cpp
-)
+# add_executable(
+#     itch_udp_replay_gap
+#     itch_udp_replay_gap.cpp
+# )
 
-target_link_libraries(
-    itch_udp_replay_gap
-    PRIVATE
-    common
-    feed_handler
-)
-
-
-
-
-add_executable(
-    itch_recovery_benchmark
-    itch_recovery_benchmark.cpp
-)
-
-target_link_libraries(
-    itch_recovery_benchmark
-    PRIVATE
-        common
-        feed_handler
-)
-
-
+# target_link_libraries(
+#     itch_udp_replay_gap
+#     PRIVATE
+#     common
+#     feed_handler
+# )
 
 
 # add_executable(
@@ -117,6 +100,18 @@ target_link_libraries(
 # )
 
 
+add_executable(
+    itch_recovery_benchmark
+    itch_recovery_benchmark.cpp
+)
+
+target_link_libraries(
+    itch_recovery_benchmark
+    PRIVATE
+        common
+        feed_handler
+)
+
 
 add_executable(
     itch_mold_udp_load_gen
@@ -129,8 +124,6 @@ target_link_libraries(
         common
         feed_handler
 )
-
-
 
 
 add_executable(
