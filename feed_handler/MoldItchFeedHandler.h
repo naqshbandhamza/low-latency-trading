@@ -225,7 +225,7 @@ namespace llt::itch
                     break;
                 }
 
-                std::this_thread::yield();
+                //std::this_thread::yield();
             }
 
             finishLifecycle();

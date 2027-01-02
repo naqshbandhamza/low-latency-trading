@@ -1,0 +1,26 @@
+﻿rm -rf ~/llt-build
+
+
+mkdir -p ~/llt-build
+
+
+cmake -S ./ -B ~/llt-build \
+    -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLLT_ENABLE_LATENCY_TRACE=ON
+    
+cmake --build ~/llt-build -j2
+
+
+ctest --test-dir ~/llt-build --output-on-failure
+
+
+~/llt-build/app/itch_mold_live 19000 \
+    ./data/01302019.NASDAQ_ITCH50
+
+
+~/llt-build/app/itch_mold_udp_load_gen \
+    ./data/01302019.NASDAQ_ITCH50 \
+    19000 \
+    50000000 \
+    2000000

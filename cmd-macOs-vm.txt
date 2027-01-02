@@ -18,6 +18,10 @@ ctest --test-dir build
   3000000
 
 
+./build/app/itch_dump_json data/itch/01302019.NASDAQ_ITCH50 50000000 decoded_messages.json
+
+---------------------- Below Starts VM cmds ----------------------
+
 
 rm -rf ~/llt-build
 
@@ -30,7 +34,7 @@ cmake -S /mnt/mac-share -B ~/llt-build \
     
 cmake --build ~/llt-build -j2
 
-ctest --test-dir ~/llt-build --output-on-failure
+ulimit -s unlimited && ctest --test-dir ~/llt-build --output-on-failure
 
 ulimit -s unlimited && ~/llt-build/app/itch_mold_live 19000 \
     /mnt/mac-share/data/itch/01302019.NASDAQ_ITCH50
@@ -46,6 +50,9 @@ ulimit -s unlimited && ~/llt-build/app/itch_mold_udp_load_gen \
 sudo mount -t 9p -o trans=virtio,version=9p2000.L share /mnt/mac-share
 
 code /mnt/mac-share
+
+
+/** Below is ran when you want the feedhandler to start with sched_fifo prio settings because it requires privileges the prior only applies pinning **/
 
 sudo setcap -r ~/llt-build/app/itch_mold_live
 

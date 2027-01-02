@@ -172,7 +172,7 @@ makeValidRegShoRestriction()
 
 
 // ============================================================
-// J - MWCB Decline Level
+// V - MWCB Decline Level
 // ============================================================
 
 std::array<std::uint8_t, 35>
@@ -180,7 +180,7 @@ makeValidMwcbDeclineLevel()
 {
     std::array<std::uint8_t, 35> data{};
 
-    //data[0] = 'J';
+    
     data[0] = 'V';
 
     writeU16(data.data() + 1, 0x1234);
@@ -211,7 +211,7 @@ makeValidMwcbDeclineLevel()
 
 
 // ============================================================
-// V - MWCB Status
+// W - MWCB Status
 // ============================================================
 
 std::array<std::uint8_t, 12>
@@ -219,7 +219,7 @@ makeValidMwcbStatus()
 {
     std::array<std::uint8_t, 12> data{};
 
-    //data[0] = 'V';
+    
     data[0] = 'W';
 
     writeU16(data.data() + 1, 0x1234);
@@ -513,7 +513,7 @@ TEST_CASE(
 
 
 // ============================================================
-// J TESTS
+// V TESTS
 // ============================================================
 
 TEST_CASE(
@@ -583,55 +583,6 @@ TEST_CASE(
     REQUIRE(message.level2 == UINT64_MAX);
     REQUIRE(message.level3 == UINT64_MAX);
 }
-
-
-// TEST_CASE(
-//     "ItchDecoder rejects malformed MWCB Decline Level messages"
-// )
-// {
-//     const auto data =
-//         makeValidMwcbDeclineLevel();
-
-//     MwcbDeclineLevelMessage message;
-
-//     REQUIRE_FALSE(
-//         ItchDecoder::decodeMwcbDeclineLevel(
-//             nullptr,
-//             data.size(),
-//             message
-//         )
-//     );
-
-//     REQUIRE_FALSE(
-//         ItchDecoder::decodeMwcbDeclineLevel(
-//             data.data(),
-//             data.size() - 1,
-//             message
-//         )
-//     );
-
-//     std::array<std::uint8_t, 36> oversized{};
-//     oversized[0] = 'J';
-
-//     REQUIRE_FALSE(
-//         ItchDecoder::decodeMwcbDeclineLevel(
-//             oversized.data(),
-//             oversized.size(),
-//             message
-//         )
-//     );
-
-//     auto wrongType = data;
-//     wrongType[0] = 'V';
-
-//     REQUIRE_FALSE(
-//         ItchDecoder::decodeMwcbDeclineLevel(
-//             wrongType.data(),
-//             wrongType.size(),
-//             message
-//         )
-//     );
-// }
 
 
 TEST_CASE(
@@ -738,7 +689,7 @@ TEST_CASE(
 
 
 // ============================================================
-// V TESTS
+// W TESTS
 // ============================================================
 
 TEST_CASE(
@@ -819,7 +770,7 @@ TEST_CASE(
     );
 
     std::array<std::uint8_t, 13> oversized{};
-    oversized[0] = 'V';
+    oversized[0] = 'W';
 
     REQUIRE_FALSE(
         ItchDecoder::decodeMwcbStatus(
@@ -830,7 +781,7 @@ TEST_CASE(
     );
 
     auto wrongType = data;
-    wrongType[0] = 'J';
+    wrongType[0] = '?';
 
     REQUIRE_FALSE(
         ItchDecoder::decodeMwcbStatus(
@@ -1231,7 +1182,7 @@ TEST_CASE(
 }
 
 
-
+// J - LULD Auction Collar
 std::array<std::uint8_t, 35>
 makeValidLuldAuctionCollar()
 {
@@ -1277,6 +1228,7 @@ makeValidLuldAuctionCollar()
     return data;
 }
 
+// J TESTS
 TEST_CASE(
     "ItchDecoder decodes LULD Auction Collar"
 )

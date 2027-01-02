@@ -113,40 +113,41 @@ namespace llt::moldudp64
         ReceivedMoldDatagram discard{};
         using Result = MoldDatagramQueue::ProduceResult;
 
-#ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
-        using Clock = std::chrono::steady_clock;
-        using Ns = std::chrono::nanoseconds;
-        auto previousLoopStart = Clock::now();
-        auto previousReceiveEnd = Clock::time_point{};
-        bool havePreviousReceive = false;
-        const auto elapsed = [](Clock::time_point a, Clock::time_point b)
-            -> std::uint64_t {
-            return static_cast<std::uint64_t>(
-                std::chrono::duration_cast<Ns>(b - a).count());
-        };
-#endif
+// #ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
+//         using Clock = std::chrono::steady_clock;
+//         using Ns = std::chrono::nanoseconds;
+//         auto previousLoopStart = Clock::now();
+//         auto previousReceiveEnd = Clock::time_point{};
+//         bool havePreviousReceive = false;
+//         const auto elapsed = [](Clock::time_point a, Clock::time_point b)
+//             -> std::uint64_t {
+//             return static_cast<std::uint64_t>(
+//                 std::chrono::duration_cast<Ns>(b - a).count());
+//         };
+// #endif
 
         while (running_.load(std::memory_order_acquire))
         {
-#ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
-            const auto loopStart = Clock::now();
-            const auto loopGap = elapsed(previousLoopStart, loopStart);
-            previousLoopStart = loopStart;
-            timingStats_.maxLoopGapNs =
-                std::max(timingStats_.maxLoopGapNs, loopGap);
-            if (loopGap > 100'000) ++timingStats_.loopGapsOver100us;
-            if (loopGap > 500'000) ++timingStats_.loopGapsOver500us;
-            if (loopGap > 1'000'000) ++timingStats_.loopGapsOver1ms;
-            const auto receiveStart = Clock::now();
-            if (havePreviousReceive)
-            {
-                const auto outside = elapsed(previousReceiveEnd, receiveStart);
-                timingStats_.maxOutsideReceiveNs =
-                    std::max(timingStats_.maxOutsideReceiveNs, outside);
-                if (outside > 100'000) ++timingStats_.outsideReceiveOver100us;
-                if (outside > 1'000'000) ++timingStats_.outsideReceiveOver1ms;
-            }
-#endif
+// #ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
+//             const auto loopStart = Clock::now();
+//             const auto loopGap = elapsed(previousLoopStart, loopStart);
+//             previousLoopStart = loopStart;
+//             timingStats_.maxLoopGapNs =
+//                 std::max(timingStats_.maxLoopGapNs, loopGap);
+//             if (loopGap > 100'000) ++timingStats_.loopGapsOver100us;
+//             if (loopGap > 500'000) ++timingStats_.loopGapsOver500us;
+//             if (loopGap > 1'000'000) ++timingStats_.loopGapsOver1ms;
+//             const auto receiveStart = Clock::now();
+//             if (havePreviousReceive)
+//             {
+//                 const auto outside = elapsed(previousReceiveEnd, receiveStart);
+//                 timingStats_.maxOutsideReceiveNs =
+//                     std::max(timingStats_.maxOutsideReceiveNs, outside);
+//                 if (outside > 100'000) ++timingStats_.outsideReceiveOver100us;
+//                 if (outside > 1'000'000) ++timingStats_.outsideReceiveOver1ms;
+//             }
+// #endif
+
             // Direct receive into an unpublished SPSC slot. On failure,
             // try_produce destroys the slot without advancing writeIndex.
             // The callback must not throw.
@@ -169,22 +170,22 @@ namespace llt::moldudp64
                 received = source_.receive(discard);
             }
 
-#ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
-            const auto receiveEnd = Clock::now();
-            previousReceiveEnd = receiveEnd;
-            havePreviousReceive = true;
-            const auto callDuration = elapsed(receiveStart, receiveEnd);
-            // Includes slot acquisition/publication, not just recvmsg().
-            timingStats_.maxReceiveCallNs =
-                std::max(timingStats_.maxReceiveCallNs, callDuration);
-            if (received && callDuration > 1'000'000)
-                ++timingStats_.successfulReceivesOver1ms;
-#endif
+// #ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
+//             const auto receiveEnd = Clock::now();
+//             previousReceiveEnd = receiveEnd;
+//             havePreviousReceive = true;
+//             const auto callDuration = elapsed(receiveStart, receiveEnd);
+//             // Includes slot acquisition/publication, not just recvmsg().
+//             timingStats_.maxReceiveCallNs =
+//                 std::max(timingStats_.maxReceiveCallNs, callDuration);
+//             if (received && callDuration > 1'000'000)
+//                 ++timingStats_.successfulReceivesOver1ms;
+// #endif
             if (!received)
             {
-#ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
-                ++timingStats_.unsuccessfulReceiveCalls;
-#endif
+// #ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
+//                 ++timingStats_.unsuccessfulReceiveCalls;
+// #endif
                 continue;
             }
 
@@ -194,16 +195,16 @@ namespace llt::moldudp64
             else
                 queueFullDrops_.fetch_add(1, std::memory_order_relaxed);
 
-#ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
-            const auto postWork = elapsed(receiveEnd, Clock::now());
-            timingStats_.maxPostReceiveWorkNs =
-                std::max(timingStats_.maxPostReceiveWorkNs, postWork);
-            if (postWork > 10'000) ++timingStats_.postWorkOver10us;
-            if (postWork > 100'000) ++timingStats_.postWorkOver100us;
-            if (postWork > 1'000'000) ++timingStats_.postWorkOver1ms;
-            // Old 'push' measurements do not apply: receiving and
-            // publishing are now fused into a single operation.
-#endif
+// #ifdef LLT_ENABLE_RECEIVER_DIAGNOSTICS
+//             const auto postWork = elapsed(receiveEnd, Clock::now());
+//             timingStats_.maxPostReceiveWorkNs =
+//                 std::max(timingStats_.maxPostReceiveWorkNs, postWork);
+//             if (postWork > 10'000) ++timingStats_.postWorkOver10us;
+//             if (postWork > 100'000) ++timingStats_.postWorkOver100us;
+//             if (postWork > 1'000'000) ++timingStats_.postWorkOver1ms;
+//             // Old 'push' measurements do not apply: receiving and
+//             // publishing are now fused into a single operation.
+// #endif
         }
         running_.store(false, std::memory_order_release);
     }

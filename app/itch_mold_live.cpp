@@ -537,7 +537,7 @@ int main(
 
                 if (!event.has_value())
                 {
-                    std::this_thread::yield();
+                    //std::this_thread::yield();
 
                     continue;
                 }
@@ -907,9 +907,9 @@ int main(
         report.datagramProcessing);
 
     // NEW: Time between successful consumer pops
-    printLatency(
-        "Consumer pop interval",
-        report.consumerPopInterval);
+    // printLatency(
+    //     "Consumer pop interval",
+    //     report.consumerPopInterval);
 
     printLatency(
         "Live message processing",
