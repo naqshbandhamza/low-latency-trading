@@ -18,6 +18,8 @@ ctest --test-dir build
   3000000
 
 
+./build/app/itch_dump_json data/itch/01302019.NASDAQ_ITCH50 50000000 decoded_messages.json
+
 ---------------------- Below Starts VM cmds ----------------------
 
 

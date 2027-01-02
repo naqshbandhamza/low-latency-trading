@@ -139,3 +139,17 @@ target_link_libraries(
 )
 
 
+
+add_executable(
+    itch_dump_json
+    itch_dump_json.cpp
+)
+
+target_link_libraries(
+    itch_dump_json
+    PRIVATE
+        common
+        feed_handler
+)
+
+
