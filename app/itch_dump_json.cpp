@@ -1,3 +1,5 @@
+// this file helps to Check "if our Itch Message Decoder decodes the itch messages rightfully" and we can do that by inspecting the json file created by running this file
+
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>

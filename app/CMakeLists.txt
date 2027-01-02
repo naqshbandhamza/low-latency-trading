@@ -100,17 +100,17 @@
 # )
 
 
-add_executable(
-    itch_recovery_benchmark
-    itch_recovery_benchmark.cpp
-)
+# add_executable(
+#     itch_recovery_benchmark
+#     itch_recovery_benchmark.cpp
+# )
 
-target_link_libraries(
-    itch_recovery_benchmark
-    PRIVATE
-        common
-        feed_handler
-)
+# target_link_libraries(
+#     itch_recovery_benchmark
+#     PRIVATE
+#         common
+#         feed_handler
+# )
 
 
 add_executable(
